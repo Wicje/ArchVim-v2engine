@@ -9,7 +9,7 @@ require("core")
 -- ---------------------------------------------------------------------------
 -- Plugins (Lazy.nvim + all plugin specs in lua/plugins/)
 -- ---------------------------------------------------------------------------
---require("plugins")
+require("plugins")
 
 -- ---------------------------------------------------------------------------
 -- LSP setup (language servers, diagnostics, completion, formatting)
