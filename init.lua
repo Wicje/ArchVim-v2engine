@@ -14,7 +14,7 @@ require("plugins")
 -- ---------------------------------------------------------------------------
 -- LSP setup (language servers, diagnostics, completion, formatting)
 -- ---------------------------------------------------------------------------
---require("lsp")
+require("lsp")
 
 -- ---------------------------------------------------------------------------
 -- Environment-specific setups (AI dev, blockchain, Golang, etc.)

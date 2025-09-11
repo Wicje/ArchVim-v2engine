@@ -52,5 +52,3 @@ return {
         keymap("n", "[d", vim.diagnostic.goto_prev, opts)
         keymap("n", "]d", vim.diagnostic.goto_next, opts)
         keymap("n", "<leader>e", vim.diagnostic.open_float, opts)
-        keymap("n", "<leader
-

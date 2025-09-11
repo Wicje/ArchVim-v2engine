@@ -27,6 +27,10 @@ require("lazy").setup({
   { import = "plugins.which-key" },    -- My Personal Power key
   { import = "plugins.cmp" },          -- Auto Completion
   { import = "plugins.todofloat" },    -- Float todo
+  { import = "plugins.harpoon" },      -- Switch between buffer of large codebases
+  { import = "plugins.auto-session" }, -- Contiune from Previous Session
+  { import = "plugins.trouble.nvim" }, -- Diagnostic panel
+  { import = "plugins.bufferline" },   -- Buffer visuals 
  -- { import = "plugins.git" },        -- git integration
 --  { import = "plugins.editor" },     -- editing helpers (autopairs, comments, surround, etc.)
 })
