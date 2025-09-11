@@ -1,44 +1,35 @@
 -- lua/plugins/lsp.lua
 -- LSP Setup (Mason + LSPConfig + CMP Integration)
 
-return {
-  {
-    "williamboman/mason.nvim", -- Tool installer (LSP, DAP, Linters, Formatters)
-    dependencies = {
-      "williamboman/mason-lspconfig.nvim", -- Bridge Mason <-> LSPConfig
-      "neovim/nvim-lspconfig",             -- Core LSP setup
-      "hrsh7th/cmp-nvim-lsp",              -- Glue CMP + LSP
+      return {
+          {
+    "williamboman/mason.nvim",
+        dependencies = {
+      "williamboman/mason-lspconfig.nvim",
+      "neovim/nvim-lspconfig",
+      "hrsh7th/cmp-nvim-lsp",
     },
-    config = function()
-      -- 1. Mason Setup
-      require("mason").setup({
-        ui = {
-          border = "rounded",
-          icons = {
-            package_installed = "✓",
-            package_pending = "➜",
-            package_uninstalled = "✗",
-          },
-        },
-      })
+            config = function()
+      -- Initialize Mason first
+      require("mason").setup()
 
-      -- 2. Mason-LSPConfig Setup
-      require("mason-lspconfig").setup({
+      -- Setup servers
+              require("mason-lspconfig").setup({
         ensure_installed = {
-          "lua_ls",        -- Lua
-          "rust_analyzer", -- Rust
-          "tsserver",      -- TypeScript / JS
-          "clangd",        -- C / C++
-          "jdtls",         -- Java
-          "pyright",       -- Python
-        },
-        automatic_installation = true,
+          "gopls",
+          "rust_analyzer",
+          "clangd",
+          "ts_ls",
+          "pyright",
+          "lua_ls",
+          "bashls",
+          },
       })
 
-      -- 3. Capabilities (so LSP works with nvim-cmp)
+      -- LSP capabilities for CMP
       local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
-      -- 4. Common on_attach (keymaps per buffer)
+      -- Common on_attach for keymaps
       local on_attach = function(_, bufnr)
         local opts = { noremap = true, silent = true, buffer = bufnr }
         local keymap = vim.keymap.set
@@ -52,3 +43,17 @@ return {
         keymap("n", "[d", vim.diagnostic.goto_prev, opts)
         keymap("n", "]d", vim.diagnostic.goto_next, opts)
         keymap("n", "<leader>e", vim.diagnostic.open_float, opts)
+      end   
+
+      -- Setup each server with capabilities and on_attach
+      local lspconfig = require("lspconfig")
+      for _, server in ipairs({ "gopls", "rust_analyzer", "clangd", "ts_ls", "pyright", "lua_ls", "bashls" }) do
+        lspconfig[server].setup({
+          capabilities = capabilities,
+          on_attach = on_attach,
+        })
+      end
+    end,
+  },
+}
+ 

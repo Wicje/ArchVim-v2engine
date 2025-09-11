@@ -9,16 +9,16 @@ return {
         message = function() return ("AutoSave: saved at " .. vim.fn.strftime("%H:%M:%S")) end,
         dim = 0.18,
         cleaning_interval = 1000,
-      },
+      },  
       trigger_events = { "InsertLeave", "TextChanged" }, ----- when to save
       condition = function(buf)
         local fn = vim.fn
         if fn.getbufvar(buf, "&modifiable") == 1 and fn.empty(fn.bufname(buf)) == 0 then
           return true -- save only modifiable + named buffers
-        end
+          end
         return false
-      end,
-    })
-  end,
+        end,
+      })
+    end,
 }
 
